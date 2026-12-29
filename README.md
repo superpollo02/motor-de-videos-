@@ -59,6 +59,43 @@ Seguí siempre esta secuencia para cada video:
 
 ---
 
+## Instalación en una PC nueva (Windows / PowerShell)
+
+1. **Prerrequisitos del sistema**
+   - **Node.js `>= 22.19`** (https://nodejs.org/)
+   - **FFmpeg / FFprobe** en el `PATH` (`winget install --id Gyan.FFmpeg -e`)
+   - **`uv`** o **Python `3.11`** (`winget install --id astral-sh.uv -e`)
+   - **OpenScreen** desde Microsoft Store (opcional, solo si usás `scripts/grabar_openscreen.ps1` y `scripts/exportar_openscreen.ps1`: `winget install --source msstore OpenScreen`)
+
+2. **Clonar e instalar dependencias locales**
+   ```powershell
+   git clone https://github.com/superpollo02/motor-de-videos-.git
+   cd motor-de-videos-
+
+   # Node / HyperFrames (usar npm.cmd si PowerShell bloquea scripts .ps1)
+   npm.cmd install
+
+   # Python aislado para Whisper y Edge TTS (evita incompatibilidades con Python 3.13/3.14)
+   uv venv --python 3.11 .venv
+   uv pip install --python .venv\Scripts\python.exe openai-whisper edge-tts
+   ```
+
+3. **Verificar que todo funciona**
+   ```powershell
+   .\node_modules\.bin\hyperframes.cmd doctor
+   ffmpeg -version | Select-Object -First 1
+   .\.venv\Scripts\edge-tts.exe --version
+   .\.venv\Scripts\python.exe -c "import whisper, torch; print('whisper ok', torch.__version__)"
+   ```
+
+4. **Notas del primer uso**
+   - **HyperFrames** descarga automáticamente su navegador headless (`chrome-headless-shell`) en el primer render. Si `hyperframes doctor` informa poca RAM libre, usá `--low-memory-mode`.
+   - **Whisper** descarga el modelo `base` (~139 MB) en la primera transcripción.
+   - Si PowerShell bloquea `npm.ps1` o `npx.ps1`, usá `npm.cmd`, `npx.cmd` o `.\node_modules\.bin\hyperframes.cmd`.
+   - [estudio-reels.code-workspace](./estudio-reels.code-workspace) apunta a la ruta local del código fuente de OpenScreen en la PC original; en otra computadora abrí la carpeta del repo directamente o ajustá esa ruta.
+
+---
+
 ## Arranque rápido (< 2 minutos)
 
 ```powershell
