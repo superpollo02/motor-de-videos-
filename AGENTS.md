@@ -62,3 +62,13 @@ Seguir `.agents/skills/explainer-video/SKILL.md` y leer `perfil.md` antes de cad
 - **Modo híbrido de pantalla:** máximo 4 palabras por escena en explainers narrados (sin emojis Unicode); permitir cifras y etiquetas cortas cuando se adaptan balances o placas de datos.
 - **Subtítulos FFmpeg:** validar siempre timestamps completos `HH:MM:SS,mmm` y recordar que `force_style` de `libass` usa orden de color **BGR** (`&HAABBGGRR`).
 - **Entrega sin HTML:** el único producto final es un `.mp4` en `exportados/`. Tras aprobar el QA (`ffprobe` + fotogramas PNG), eliminar la carpeta temporal `trabajo_<nombre>/` y su HTML interno, salvo que el usuario pida conservarla.
+
+## 8. Lecciones operativas aprendidas (QA, fuentes y código)
+- **Rotación SVG en GSAP:** en HyperFrames headless, evitar `transform-origin` por CSS sobre `<g>` dentro de `<svg>`; usar siempre `svgOrigin: "cx cy"` en GSAP para que el giro quede centrado.
+- **Validación y desplazamiento de SRT:** antes de quemar subtítulos, correr `.\.venv\Scripts\python.exe scripts\utilidades_video.py validar-srt` para normalizar marcas sin prefijo `00:` (ej. `00:41,200` → `00:00:41,200`), recortar alucinaciones finales de Whisper que excedan la duración real del audio y aplicar `--shift-ms` si el video usa `adelay`.
+- **Lectura segura de HTML narrados:** antes de analizar un `.html` con audio o imágenes embebidas, quitar blobs `data:audio/...` y `data:image/...` con `scripts\utilidades_video.py limpiar-html` para no saturar el contexto.
+- **Enfoque instructivo vs. descriptivo:** cuando el usuario pide *enseñar a usar* una herramienta o proceso, redactar el guión en segunda persona (voseo rioplatense) paso a paso, nunca como resumen en tercera persona.
+- **Solapamiento y márgenes en animaciones:** en transiciones de intercambio de tarjetas (`±px`), dar separación extra y comprobar visualmente con fotogramas PNG en el punto de cruce.
+- **Skills complementarias del repo:**
+  - Logos, paletas oficiales y placas de cierre: `.agents/skills/identidad-institucional/SKILL.md`.
+  - Tutoriales técnicos de 2–4 min (`24 fps`, cajas de código y `adelay`): `.agents/skills/tutorial-largo-codigo/SKILL.md`.
