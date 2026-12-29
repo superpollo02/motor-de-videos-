@@ -1,0 +1,20 @@
+# Dependencias y entornos virtuales
+node_modules/
+.venv/
+.hyperframes/
+
+# Carpetas temporales de producción
+prueba_motor/
+trabajo_*/
+
+# Archivos de video pesados / capturas locales
+exportados/*.mp4
+exportados/*.gif
+referencias en bruto/capturas/*.mp4
+referencias en bruto/capturas/*.openscreen
+referencias en bruto/capturas/*.cursor.json
+referencias en bruto/capturas/*.mp3
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
